@@ -1,20 +1,27 @@
-#include "Animal.h"
-#include "Dog.h"
-#include "Cat.h"
+#include <stdio.h>
+#include "IShape.h"
+#include "Circle.h"
+#include "Rectangle.h"
 
+int main(void) 
+{
 
-int main() {
+	IShape* shape[2]{};
 
-    Animal* animal1 = new Dog();
-    Animal* animal2 = new Cat();
+	shape[0] = new Circle;
+	shape[1] = new Rectangle;
 
-    animal1->sound();
-    animal2->sound();
+	printf("円の半径:4\n短形の底辺:2\n短形の高さ:3\n");
 
-    delete animal1;
-    delete animal2;
+	//面積を計算
+	for (int i = 0; i < 2; i++)
+		shape[i]->Size();
 
-    return 0;
+	printf("\n");
+
+	//面積を画面に表示
+	for (int i = 0; i < 2; i++)
+		shape[i]->Draw();
+
+	return 0;
 }
-
-
